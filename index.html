@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16"><title>DIGI MARKET — Digital goods, delivered fast</title>
+<style>
+:root{--bg:#090b16;--panel:#111528;--panel2:#171d33;--line:#29314d;--text:#f5f7ff;--muted:#a6afca;--purple:#8b5cf6;--cyan:#4dd9e8;--green:#3ddc97}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#29205a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700;background:linear-gradient(120deg,var(--purple),#6554d9);color:white}
+button.secondary{background:#202844;border:1px solid var(--line)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+header{position:sticky;top:0;z-index:5;background:#090b16eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:18px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:8px;align-items:center}
+main{max-width:1120px;margin:auto;padding:28px 20px 70px}.hero{padding:52px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-2px;margin:12px 0 16px}.gradient{background:linear-gradient(90deg,#fff,#a78bfa,#5ee7ee);background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);max-width:590px}.heroCard,.panel,.product,.stat{background:linear-gradient(145deg,#171d35,#101426);border:1px solid var(--line);border-radius:20px}
+.heroCard{padding:24px;box-shadow:0 20px 70px #0006}.heroCard .orb{width:100%;height:150px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#8b5cf6 0,#5135a8 28%,#151b36 68%);display:grid;place-items:center;font-size:58px}
+.heroCard h3{margin:18px 0 4px}.muted{color:var(--muted)}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 16px}.sectionHead h2{margin:0;font-size:25px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filter{background:#151b30;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:99px}.filter.active{background:#30235d;color:white;border-color:#7957e8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{padding:17px;display:flex;flex-direction:column;min-height:230px}.productIcon{width:48px;height:48px;border-radius:14px;background:#272148;display:grid;place-items:center;font-size:24px;margin-bottom:13px}.product h3{margin:0 0 5px}.product p{color:var(--muted);font-size:13px;margin:0 0 14px;flex:1}.priceRow{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:20px;font-weight:850}.tag{font-size:11px;color:var(--cyan);background:#14313b;padding:4px 8px;border-radius:99px}
+.notice{margin:18px 0;padding:13px 15px;border:1px solid #66502c;background:#2c2418;color:#f5d9a5;border-radius:12px;font-size:13px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:20px;margin-top:18px}.panel h2,.panel h3{margin-top:0}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1020;color:white;outline:none}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.total{font-size:22px;font-weight:900;display:flex;justify-content:space-between;margin:15px 0}
+footer{border-top:1px solid var(--line);padding:25px 20px;color:var(--muted);text-align:center;font-size:12px}
+.admin{display:none}.admin.show{display:block}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:11px;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.heroCard{display:none}.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.navlinks .hideMobile{display:none}main{padding-left:15px;padding-right:15px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.product{min-height:190px}.nav{padding:12px 14px}h1{letter-spacing:-1.5px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">DIGI <span>MARKET</span></div><div class="navlinks"><button class="ghost hideMobile" onclick="scrollToId('catalog')">Shop</button><button class="secondary" onclick="scrollToId('cart')">Cart <span id="cartCount">0</span></button><button class="ghost" onclick="toggleAdmin()">Admin</button></div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Your digital goods store</div><h1>Digital essentials.<br><span class="gradient">Delivered instantly.</span></h1><p class="lead">Discover digital gift cards, gaming credit and useful subscriptions in one simple store.</p><button onclick="scrollToId('catalog')">Explore products&nbsp; →</button><span class="pill" style="margin-left:9px">Demo storefront</span></div><div class="heroCard"><div class="orb">✦</div><h3>Fast. Simple. Digital.</h3><div class="muted">A clean shopping experience built for mobile customers.</div></div></section>
+<div class="notice">Demo mode: products below are sample listings, not redeemable codes. Checkout and automatic delivery are not connected to a real payment provider or supplier yet. Do not accept payment until those integrations are configured.</div>
+<div class="sectionHead" id="catalog"><div><div class="eyebrow">Store catalogue</div><h2>Popular digital products</h2></div><span class="small" id="productCount"></span></div>
+<div class="filters" id="filters"></div><div class="grid" id="products"></div>
+<div class="columns">
+<section class="panel" id="cart"><h2>Your cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total"><span>Total</span><span id="total">$0.00</span></div><button style="width:100%" onclick="checkout()">Continue to checkout</button><p class="small">Prices are illustrative USD prices. Final pricing, taxes and currency support must be configured.</p></section>
+<section class="panel"><h2>Why shop with us?</h2><p>✦ Clear product information</p><p>✦ Mobile-friendly checkout layout</p><p>✦ Order status and delivery workflow ready for integration</p><p>✦ Customer support contact can be added before launch</p></section>
+</div>
+<section class="panel admin" id="admin"><div class="sectionHead"><div><div class="eyebrow">Store management</div><h2>Admin dashboard</h2></div><span class="pill">Local demo only</span></div>
+<p class="small">This panel stores demo orders and products in this browser only. It is not secure authentication and cannot manage a live store.</p>
+<div class="columns"><div><h3>Add a product</h3><div class="field"><label>Product name</label><input id="newName" placeholder="e.g. Steam Wallet $20"></div><div class="field"><label>Category</label><select id="newCategory"><option>Gift Cards</option><option>Gaming</option><option>Subscriptions</option><option>Software</option></select></div><div class="field"><label>Price (USD)</label><input id="newPrice" type="number" min="0.01" step=".01" placeholder="20"></div><button onclick="addProduct()">Add product</button></div><div><h3>Recent demo orders</h3><div id="orders" class="muted small">No orders yet.</div><button class="secondary" onclick="exportOrders()">Export orders CSV</button></div></div></section>
+</main><footer>© 2026 DIGI MARKET · Digital products store · Terms · Refund policy · Contact</footer>
+<script>
+const initial=[
+{id:1,name:"Google Play Gift Card",cat:"Gift Cards",price:10,icon:"▶️",desc:"Digital store credit. Region restrictions apply."},
+{id:2,name:"Apple Gift Card",cat:"Gift Cards",price:15,icon:"",desc:"For eligible Apple accounts and storefront regions."},
+{id:3,name:"Steam Wallet",cat:"Gaming",price:20,icon:"🎮",desc:"Gaming wallet credit. Check currency and region."},
+{id:4,name:"PlayStation Store Card",cat:"Gaming",price:25,icon:"🕹️",desc:"Digital gaming credit for compatible regions."},
+{id:5,name:"Spotify Premium",cat:"Subscriptions",price:10,icon:"🎧",desc:"Subscription offer subject to official availability."},
+{id:6,name:"Productivity Software",cat:"Software",price:12,icon:"⚡",desc:"Licensed software and digital productivity tools."}
+];
+let products=JSON.parse(localStorage.getItem("dm_products")||"null")||initial;
+let cart=JSON.parse(localStorage.getItem("dm_cart")||"[]"),orders=JSON.parse(localStorage.getItem("dm_orders")||"[]"),active="All";
+function save(){localStorage.setItem("dm_products",JSON.stringify(products));localStorage.setItem("dm_cart",JSON.stringify(cart));localStorage.setItem("dm_orders",JSON.stringify(orders))}
+function money(n){return "$"+Number(n).toFixed(2)}
+function render(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${active===c?'active':''}" onclick="active='${c}';render()">${c}</button>`).join("");
+let shown=active==="All"?products:products.filter(p=>p.cat===active);document.getElementById("products").innerHTML=shown.map(p=>`<article class="product"><div class="productIcon">${p.icon||"✦"}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc||"Digital product listing.")}</p><div class="priceRow"><span class="price">${money(p.price)}</span><button onclick="addCart(${p.id})">Add to cart</button></div></article>`).join("");document.getElementById("productCount").textContent=products.length+" products";renderCart();renderOrders()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){cart.push(id);save();renderCart()}
+function removeCart(i){cart.splice(i,1);save();renderCart()}
+function renderCart(){let el=document.getElementById("cartItems");document.getElementById("cartCount").textContent=cart.length;if(!cart.length){el.textContent="Your cart is empty."}else{el.innerHTML=cart.map((id,i)=>{let p=products.find(x=>x.id===id);return p?`<div class="cartline"><span>${esc(p.name)}</span><span>${money(p.price)} <button class="ghost" style="padding:3px 8px" onclick="removeCart(${i})">×</button></span></div>`:""}).join("")}document.getElementById("total").textContent=money(cart.reduce((s,id)=>s+(products.find(p=>p.id===id)?.price||0),0))}
+function checkout(){if(!cart.length)return alert("Your cart is empty.");alert("Checkout is in demo mode. To accept real orders, connect a supported payment gateway, secure backend and licensed digital-code supplier first. No payment has been taken.");}
+function toggleAdmin(){document.getElementById("admin").classList.toggle("show");scrollToId("admin")}
+function addProduct(){let name=document.getElementById("newName").value.trim(),cat=document.getElementById("newCategory").value,price=Number(document.getElementById("newPrice").value);if(!name||price<=0)return alert("Enter a product name and a valid price.");products.push({id:Date.now(),name,cat,price,icon:"✦",desc:"New digital product listing."});save();render();document.getElementById("newName").value="";document.getElementById("newPrice").value=""}
+function renderOrders(){document.getElementById("orders").innerHTML=orders.length?orders.slice(-5).reverse().map(o=>`<div class="cartline"><span>${esc(o.id)} · ${esc(o.items)}</span><b>${money(o.total)}</b></div>`).join(""):"No orders yet."}
+function exportOrders(){let csv="Order,Items,Total\\n"+orders.map(o=>`${o.id},"${o.items}",${o.total}`).join("\\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="digi-market-orders.csv";a.click()}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+render();
+</script></body></html>
